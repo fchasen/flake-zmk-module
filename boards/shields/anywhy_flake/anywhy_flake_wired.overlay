@@ -1,5 +1,13 @@
-// Add-on shield for full-duplex wired split over uart0 (pro_micro D0/D1).
-// Build it alongside a half: `shield: anywhy_flake_left anywhy_flake_wired`.
+// Experimental add-on shield: single-wire (half-duplex) wired split over the
+// side USB-C port. Build it alongside a half:
+// `shield: anywhy_flake_left anywhy_flake_wired`.
+//
+// Flake v0.1-v1.0 route only pro_micro pin 0 (D0/RX, P0.08) to the port's CC
+// contacts, straight through; pin 1 (D1/TX, P0.06) is unconnected. nRF pinctrl
+// cannot put UARTE TX and RX on one pin (each psel rewrites the pin's
+// direction), so each half needs D1 bridged to D0 (adjacent header pins).
+// TX is open-drain against RX's pull-up, so the halves form a wired-AND bus
+// and never drive the line against each other.
 //
 // With no detect-gpios, ZMK treats the wired transport as always connected
 // and, at priority 0, it replaces BLE split entirely: the halves only talk
@@ -9,10 +17,18 @@
     wired_split {
         compatible = "zmk,wired-split";
         device = <&pro_micro_serial>;
+        half-duplex;
     };
 };
 
 // The Zephyr 4.1 nice_nano board leaves uart0 disabled.
 &pro_micro_serial {
     status = "okay";
+};
+
+// Board pinctrl: group1 is RX on P0.08 with pull-up, group2 is TX on P0.06.
+&uart0_default {
+    group2 {
+        nordic,drive-mode = <NRF_DRIVE_S0D1>;
+    };
 };
