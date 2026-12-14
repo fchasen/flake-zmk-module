@@ -54,21 +54,6 @@
             bindings = <&kp LG(Z)>;
             key-positions = <36 37>;
         };
-
-        copy {
-            bindings = <&kp LG(C)>;
-            key-positions = <48 49>;
-        };
-
-        paste {
-            bindings = <&kp LG(V)>;
-            key-positions = <49 50>;
-        };
-
-        cut {
-            bindings = <&kp LG(X)>;
-            key-positions = <48 49 50>;
-        };
     };
 
     macros {
@@ -165,18 +150,6 @@
             flavor = "tap-preferred";
         };
 
-        idletap: idletap {
-            compatible = "zmk,behavior-hold-tap";
-            label = "IDLETAP";
-            bindings = <&kp>, <&kp>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            quick-tap-ms = <100>;
-            require-prior-idle-ms = <300>;
-            flavor = "tap-preferred";
-        };
-
         thumbtap: thumbtap {
             compatible = "zmk,behavior-hold-tap";
             label = "THUMBTAP";
@@ -195,11 +168,11 @@
 
         base {
             bindings = <
-&autoshift GRAVE ESCAPE     &autoshift LS(N1) N1                      &autoshift LS(N2) N2               &autoshift LS(N3) N3         &autoshift LS(N4) N4      &autoshift LS(N5) N5           &autoshift LS(N6) N6          &autoshift LS(N7) N7       &autoshift LS(N8) N8            &autoshift LS(N9) N9           &autoshift LS(N0) N0                        &kp BACKSPACE
-&autoshift LS(EQUAL) EQUAL  &kp Q                                     &kp W                              &kp E                        &kp R                     &kp T                          &kp Y                         &kp U                      &kp I                           &kp O                          &kp P                                       &autoshift LS(BACKSLASH) BACKSLASH
-&autoshift LS(MINUS) MINUS  &kp A                                     &kp S                              &kp D                        &kp F                     &kp G                          &kp H                         &kp J                      &kp K                           &kp L                          &autoshift LS(SEMI) SEMI                    &autoshift LS(APOS) APOS
-&sk LEFT_SHIFT              &kp Z                                     &kp X                              &kp C                        &kp V                     &kp B                          &kp N                         &kp M                      &autoshift LS(COMMA) COMMA      &autoshift LS(DOT) DOT         &autoshift LS(FSLH) FSLH                    &sk RIGHT_SHIFT
-                            &autoshift LS(LEFT_BRACKET) LEFT_BRACKET  &thumbtap LEFT_CONTROL LEFT_ARROW  &thumbtap LEFT_ALT UP_ARROW  &thumbtap LEFT_SHIFT TAB  &idletap LEFT_GUI RS(SPACE)    &idletap RIGHT_GUI RS(SPACE)  &thumbtap RIGHT_SHIFT RET  &thumbtap RIGHT_ALT DOWN_ARROW  &thumbtap RIGHT_CONTROL RIGHT  &autoshift LS(RIGHT_BRACKET) RIGHT_BRACKET
+&autoshift ESCAPE GRAVE     &autoshift LS(N1) N1  &autoshift LS(N2) N2          &autoshift LS(N3) N3      &autoshift LS(N4) N4    &autoshift LS(N5) N5    &autoshift LS(N6) N6  &autoshift LS(N7) N7        &autoshift LS(N8) N8              &autoshift LS(N9) N9                   &autoshift LS(N0) N0                &kp BACKSPACE
+&autoshift LS(EQUAL) EQUAL  &kp Q                 &kp W                         &kp E                     &kp R                   &kp T                   &kp Y                 &kp U                       &kp I                             &kp O                                  &kp P                               &autoshift LS(FSLH) FSLH
+&autoshift LS(MINUS) MINUS  &kp A                 &kp S                         &kp D                     &kp F                   &kp G                   &kp H                 &kp J                       &kp K                             &kp L                                  &autoshift LS(SEMI) SEMI            &autoshift LS(APOS) APOS
+&thumbtap LEFT_SHIFT LEFT   &kp Z                 &kp X                         &kp C                     &kp V                   &kp B                   &kp N                 &kp M                       &autoshift LS(COMMA) COMMA        &autoshift LS(DOT) DOT                 &autoshift LS(BACKSLASH) BACKSLASH  &thumbtap RIGHT_SHIFT RIGHT
+                            &lt 2 UP              &thumbtap LEFT_CONTROL LG(C)  &thumbtap LEFT_ALT LG(V)  &thumbtap LEFT_GUI TAB  &kp LEFT_SHIFT          &kp SPACE             &thumbtap RIGHT_GUI RETURN  &thumbtap RIGHT_ALT LEFT_BRACKET  &thumbtap RIGHT_CONTROL RIGHT_BRACKET  &lt 2 DOWN
             >;
         };
 
