@@ -1,0 +1,18 @@
+// Add-on shield for full-duplex wired split over uart0 (pro_micro D0/D1).
+// Build it alongside a half: `shield: anywhy_flake_left anywhy_flake_wired`.
+//
+// With no detect-gpios, ZMK treats the wired transport as always connected
+// and, at priority 0, it replaces BLE split entirely: the halves only talk
+// over the cable.
+
+/ {
+    wired_split {
+        compatible = "zmk,wired-split";
+        device = <&pro_micro_serial>;
+    };
+};
+
+// The Zephyr 4.1 nice_nano board leaves uart0 disabled.
+&pro_micro_serial {
+    status = "okay";
+};

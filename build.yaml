@@ -26,3 +26,12 @@ include:
     shield: anywhy_flake_right
   - board: nice_nano//zmk
     shield: settings_reset
+# Wired split (see boards/shields/anywhy_flake/anywhy_flake_wired.overlay):
+#  - board: nice_nano//zmk
+#    shield: anywhy_flake_left anywhy_flake_wired
+#    snippet: studio-rpc-usb-uart
+#    cmake-args: -DCONFIG_ZMK_STUDIO_LOCKING=n
+#    artifact-name: anywhy_flake_left_wired
+#  - board: nice_nano//zmk
+#    shield: anywhy_flake_right anywhy_flake_wired
+#    artifact-name: anywhy_flake_right_wired

@@ -13,11 +13,6 @@
         zmk,physical-layout = &large_layout;
     };
 
-    wired_split {
-        compatible = "zmk,wired-split";
-        device = <&pro_micro_serial>;
-    };
-
     large_layout: large_layout {
         compatible = "zmk,physical-layout";
         display-name = "Flake L Layout";
@@ -265,9 +260,4 @@ RC(4,1) RC(4,2) RC(4,3) RC(4,4) RC(4,5)  RC(4,6) RC(4,7) RC(4,8) RC(4,9) RC(4,10
         };
     };
 
-};
-
-// Wired split: the Zephyr 4.1 nice_nano board leaves uart0 disabled.
-&pro_micro_serial {
-    status = "okay";
 };
